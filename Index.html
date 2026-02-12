@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Dla Wiktorii ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff5f6d, #ffc371);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+        color: white;
+        text-align: center;
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 25px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 40px rgba(0,0,0,0.25);
+        max-width: 440px;
+        z-index: 1;
+    }
+
+    h1 {
+        font-size: 2.6em;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 1.2em;
+        line-height: 1.5;
+    }
+
+    #counter {
+        margin-top: 15px;
+        font-size: 1.1em;
+        font-weight: bold;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 15px 35px;
+        font-size: 1em;
+        border: none;
+        border-radius: 30px;
+        background: #ff2d55;
+        color: white;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.8);
+        animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Wiktorio ❤️</h1>
+    <p>
+        Ta strona jest tylko dla Ciebie.<br>
+        Każdy dzień z Tobą jest moją ulubioną historią.<br>
+        Dziękuję, że jesteś 💕
+    </p>
+
+    <div id="counter"></div>
+
+    <button onclick="startLove()">Kliknij mnie 💖</button>
+    <p id="msg"></p>
+</div>
+
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/02/23/audio_6d8b2f0d3f.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const startDate = new Date(2019, 5, 11); // 11 czerwca 2019
+
+function updateCounter() {
+    const now = new Date();
+    let diff = Math.floor((now - startDate) / 1000);
+
+    const years = Math.floor(diff / (365.25 * 24 * 3600));
+    diff -= years * 365.25 * 24 * 3600;
+
+    const days = Math.floor(diff / (24 * 3600));
+    diff -= days * 24 * 3600;
+
+    const hours = Math.floor(diff / 3600);
+    diff -= hours * 3600;
+
+    const minutes = Math.floor(diff / 60);
+    const seconds = diff % 60;
+
+    document.getElementById("counter").innerHTML =
+        `Jesteśmy razem już<br>
+        ❤️ <b>${years}</b> lat,
+        <b>${days}</b> dni,
+        <b>${hours}</b> godzin,
+        <b>${minutes}</b> minut,
+        <b>${seconds}</b> sekund ❤️`;
+}
+
+setInterval(updateCounter, 1000);
+updateCounter();
+
+function startLove() {
+    document.getElementById("msg").innerText =
+        "Jesteś moją Walentynką – dziś, jutro i zawsze 💘";
+    document.getElementById("music").play();
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 30 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
